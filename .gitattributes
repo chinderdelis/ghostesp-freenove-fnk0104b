@@ -1,0 +1,2 @@
+# Forza l'identificazione dei file patch come C (poiché il contenuto delle patch è codice C)
+*.patch linguist-language=C

@@ -61,7 +61,9 @@ nuovo tag annotato e nuova Release `v2.2.2+fnk0104b.1` sullo stesso
 commit `39a502a` con gli stessi binari (verificati), poi vecchia
 Release/tag `v0.1.0` eliminati (locale e remoto); URL attuale:
 https://github.com/chinderdelis/ghostesp-freenove-fnk0104b/releases/tag/v2.2.2%2Bfnk0104b.1
-Nel README restano solo i riferimenti storici in questo NOTE.md. Passo 3 completato: fork ufficiale
+Nel README restano solo i riferimenti storici in questo NOTE.md.
+Aggiunto `.gitattributes` con `*.patch linguist-language=C` (la patch è
+prevalentemente codice C; verificato con `git check-attr`). Passo 3 completato: fork ufficiale
 `chinderdelis/GhostESP`, branch `port/freenove-fnk0104b` (2 commit:
 `97390fb13` supporto scheda, `5c30c824b` fix generica `rainbow_task`),
 patch riapplicata su `Development-deki` in un worktree temporaneo in
