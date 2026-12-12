@@ -2,7 +2,7 @@
 
 Unofficial board-support port of GhostESP to the Freenove FNK0104B ESP32-S3 display module, based on the upstream GhostESP v2.2.2 stable release.
 
-Status: **v0.1.0** — verified on real hardware on 2026-12-12 (see `docs/tested-features.md`). This is a community project and is not affiliated with or endorsed by GhostESP-Revival, Espressif, or Freenove.
+Status: **v2.2.2+fnk0104b.1** (version numbering aligned to the upstream GhostESP v2.2.2 base: first FNK0104B build on v2.2.2) — verified on real hardware on 2026-12-12 (see `docs/tested-features.md`). This is a community project and is not affiliated with or endorsed by GhostESP-Revival, Espressif, or Freenove.
 
 ## What it does
 
@@ -45,7 +45,7 @@ dist/        local build output (git-ignored)
 
 ## Quick start: prebuilt firmware
 
-Prebuilt binaries from the verified v0.1.0 build are in `firmware/fnk0104b_s3_2.8/`:
+Prebuilt binaries from the verified v2.2.2+fnk0104b.1 build are in `firmware/fnk0104b_s3_2.8/`:
 
 ```sh
 cd firmware/fnk0104b_s3_2.8
@@ -126,6 +126,6 @@ GPL-3.0. See `LICENSE` and `NOTICE.md`. The port in `patches/` is a derivative w
 
 Porting non ufficiale di GhostESP per la scheda Freenove FNK0104B (ESP32-S3R8, display ILI9341 240x320 con touch FT6336, microSD 1-bit, NeoPixel GPIO42, ADC batteria GPIO9), basato sulla release stabile upstream `v2.2.2` e compilato con ESP-IDF v6.1.
 
-Stato (v0.1.0, verificato su hardware reale il 2026-12-12): avvio/UI in ritratto, touch, lettura/scrittura SD, scansioni WiFi e BLE, CLI seriale, WebUI (AP `GhostNet`, password `GhostNet`, <http://192.168.4.1>), NeoPixel (`rgbmode rainbow`/`off` senza crash dopo la correzione dell'handle stale) e slide-to-unlock dopo wake: tutto OK. Batteria visibile in UI solo come percentuale. Esclusi in v0.1: audio ES8311 (non supportato da GhostESP), SD 4-bit, OTA, landscape non verificato.
+Stato (v2.2.2+fnk0104b.1, numerazione allineata alla base upstream GhostESP v2.2.2, verificato su hardware reale il 2026-12-12): avvio/UI in ritratto, touch, lettura/scrittura SD, scansioni WiFi e BLE, CLI seriale, WebUI (AP `GhostNet`, password `GhostNet`, <http://192.168.4.1>), NeoPixel (`rgbmode rainbow`/`off` senza crash dopo la correzione dell'handle stale) e slide-to-unlock dopo wake: tutto OK. Batteria visibile in UI solo come percentuale. Esclusi in questa release: audio ES8311 (non supportato da GhostESP), SD 4-bit, OTA, landscape non verificato.
 
 Per flashare i binari precompilati: `sha256sum -c SHA256SUMS` nella cartella `firmware/fnk0104b_s3_2.8/`, poi `python3 -m esptool --chip esp32s3 -p /dev/ttyACM0 --no-stub write_flash 0x0 Ghost_ESP_IDF_FULL.bin` (mai baud 921600: il CDC USB nativo si blocca). Per compilare dai sorgenti: `./scripts/bootstrap.sh` poi `./scripts/build.sh`, infine `./scripts/flash.sh`. Dettagli in `docs/flashing.md`, `docs/tested-features.md` e `docs/known-issues.md`. Licenza GPL-3.0.

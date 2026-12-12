@@ -54,7 +54,14 @@ dal tag esistente con i 5 binari + `SHA256SUMS` allegati come asset
 singoli (verificati via API: nomi/dimensioni coincidenti con i file
 locali): https://github.com/chinderdelis/ghostesp-freenove-fnk0104b/releases/tag/v0.1.0
 — distinto dal tag: prima esistevano solo i binari nell'albero del repo,
-nessun asset in sezione Release. Passo 3 completato: fork ufficiale
+nessun asset in sezione Release. Subito dopo, su richiesta dell'utente,
+la numerazione è stata allineata a quella ufficiale upstream (ultima
+release stabile GhostESP = `v2.2.2`, stessa base di `upstream.lock`):
+nuovo tag annotato e nuova Release `v2.2.2+fnk0104b.1` sullo stesso
+commit `39a502a` con gli stessi binari (verificati), poi vecchia
+Release/tag `v0.1.0` eliminati (locale e remoto); URL attuale:
+https://github.com/chinderdelis/ghostesp-freenove-fnk0104b/releases/tag/v2.2.2%2Bfnk0104b.1
+Nel README restano solo i riferimenti storici in questo NOTE.md. Passo 3 completato: fork ufficiale
 `chinderdelis/GhostESP`, branch `port/freenove-fnk0104b` (2 commit:
 `97390fb13` supporto scheda, `5c30c824b` fix generica `rainbow_task`),
 patch riapplicata su `Development-deki` in un worktree temporaneo in
@@ -250,7 +257,10 @@ di una build ufficiale nelle release GhostESP.
    personale v0.1.0 completata — tag annotato `v0.1.0` su `39a502a`, repo
    personale pubblico `chinderdelis/ghostesp-freenove-fnk0104b` con push di
    commit e tag, README riscritto e pubblicato (`555073f`), Release GitHub
-   v0.1.0 con i 5 binari + `SHA256SUMS` allegati come asset singoli.
+   v0.1.0 con i 5 binari + `SHA256SUMS` allegati come asset singoli; poi
+   rinominata in `v2.2.2+fnk0104b.1` per allineare la numerazione alla
+   release ufficiale upstream `v2.2.2` (stesso commit e binari, vecchia
+   v0.1.0 eliminata dopo verifica della nuova).
 5. Fatto (2026-12-12, stessa sessione): fork ufficiale
    `chinderdelis/GhostESP`, branch `port/freenove-fnk0104b` con rebase del
    diff su `Development-deki` (fix slide già presente upstream, esclusa;
