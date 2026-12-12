@@ -2,9 +2,12 @@
 
 Build: GhostESP `v2.2.2` + `patches/0001-freenove-fnk0104b.patch`, ESP-IDF v6.1.
 Tested on real FNK0104B hardware on 2026-12-12: boot/UI, touch (taps),
-SD 1-bit read/write, WiFi scan, BLE scan, serial CLI. Known issues: see
-`../../docs/known-issues.md` (slide-to-unlock after screen sleep, NeoPixel
-visual check pending). Full procedure: `../../docs/flashing.md`.
+SD 1-bit read/write, WiFi scan, BLE scan, serial CLI, NeoPixel
+(`rgbmode rainbow`/`off`). This binary set also includes local fixes for
+the `rgbmode off` panic and slide-to-unlock after wake (both verified on
+hardware 2026-12-12 evening); it was flashed at `0x0` with
+`esptool --no-stub` (hash verified). Known issues: see
+`../../docs/known-issues.md`. Full procedure: `../../docs/flashing.md`.
 
 | File | Flash offset | Notes |
 | --- | --- | --- |

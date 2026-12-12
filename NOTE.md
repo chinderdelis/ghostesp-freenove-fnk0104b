@@ -8,17 +8,41 @@ clonato in `GhostESP-src/`; profilo scheda `sdkconfig.freenove_fnk0104b` creato;
 eseguito (hash verificato) e primo giro di test fatto**: avvio/UI ritratto leggibile,
 touch (tocchi) OK, SD 1-bit lettura/scrittura OK, scansione WiFi (4 AP) OK, BLE
 advertiser scan (20 dispositivi) OK, CLI seriale OK, `rgbmode rainbow` accettato.
-Problemi noti: "slide to unlock" rotto dopo lo spegnimento/riaccensione dello
+Problemi riscontrati nel primo giro di test (corretti in serata, vedi
+sotto): "slide to unlock" rotto dopo lo spegnimento/riaccensione dello
 schermo (i tocchi normali funzionano). NeoPixel **verificato a occhio**:
 spento di default (mode RGB OFF upstream), dopo `rgbmode rainbow` da CLI i
 colori ciclano; il successivo `rgbmode off` ha coinciso con un reboot con
 core dump salvato in flash — boot pulito successivo OK e 60 s di watch seriale
-passivo senza crash; da confermare se il mode è rimasto rainbow o off
-(primo controllo visivo della prossima sessione). Binari beta in
-`firmware/fnk0104b_s3_2.8/`. Repo personale in `ghost/` (branch `main`);
-primo commit locale in preparazione alla chiusura sessione del 2026-12-12,
-nessun remoto/push ancora (solo su richiesta esplicita). Resta il file sciolto
-`i` (cookie Netscape, preesistente 20:16 del 2026-12-12, escluso dal commit).
+passivo senza crash. Sessione serale 2026-12-12: LED controllato a occhio
+all'avvio = **spento**; `rgbmode rainbow` poi `rgbmode off` nella stessa
+sessione seriale riproducono in modo deterministico il panic
+`StoreProhibited`; backtrace decodificato (`uxListRemove` <- `vTaskDelete`
+<- `handle_rgb_mode`, `cmd_rgb.c:79`): `rainbow_task` non azzera
+`rgb_effect_task_handle` prima di auto-eliminarsi, a differenza degli altri
+task effetto — fix di 1 riga applicata in `rgb_manager.c`, patch rigenerata (6 file) e
+riverificata su clone pulito; **flash eseguito (hash verificato) e fix
+verificata su hardware**: `rainbow` → `off` = `RGB disabled`, LED spento,
+nessun panic/reboot.
+Per lo slide-to-unlock: knob fermo dopo wake (soprattutto dopo un comando
+seguito da sleep schermo); ipotesi verificata nel codice = gate producer
+dei move-event che guarda la view sottostante e non l'overlay lockscreen;
+fix minima applicata in `display_manager.c`
+(`touch_move_events_enabled_for_current_view` → `true` se overlay attivo);
+**flash eseguito e verificata su hardware**: view dal menu touch → sleep →
+wake → knob segue il dito e sblocca. Test residui dell'ambito v0.1 chiusi:
+WebUI verificata con telefono associato all'AP `GhostNet` (password di
+default `GhostNet`, pagina `http://192.168.4.1` caricata) e batteria ADC
+GPIO9 verificata a occhio con LiPo collegata (percentuale visibile in UI;
+la CLI `status` non stampa la batteria). Binari beta aggiornati in
+`firmware/fnk0104b_s3_2.8/`. **Sessione chiusa il 2026-12-12** con commit
+locale di chiusura (branch `main`, secondo commit dopo `bfe8dfd`);
+nessun remoto/push ancora (solo su richiesta esplicita in una sessione
+successiva). Resta il file sciolto `i` (cookie Netscape, preesistente
+20:16 del 2026-12-12, escluso dal commit e da non toccare). Prossimi passi
+possibili, tutti solo su richiesta esplicita: release personale v0.1.0
+(tag/commit), creazione del remoto GitHub del repo personale, fork
+ufficiale di GhostESP e PR ai maintainer.
 
 ## Obiettivo
 
@@ -122,9 +146,31 @@ di una build ufficiale nelle release GhostESP.
     `rgbmode off` ha coinciso con reboot + core dump in flash; boot pulito
     successivo OK, watch passivo 60 s senza crash (causa non determinata).
   - Binari beta copiati in `firmware/fnk0104b_s3_2.8/` (+ `SHA256SUMS`, `FLASH.md`).
-- Da completare: test WebUI con
-  client associato all'AP, batteria con batteria collegata, indagine slide-to-unlock;
-  poi commit/remoto/fork ufficiale/PR solo su richiesta esplicita.
+- Fatto e verificato (sessione serale 2026-12-12, fix + test residui):
+  - Panic `rgbmode off` riprodotto in modo deterministico (stessa sessione
+    seriale: rainbow → off), decodificato con `addr2line` sul backtrace
+    (`vTaskDelete` da `handle_rgb_mode`, `cmd_rgb.c:79`); causa: handle
+    stale perché `rainbow_task` non azzera `rgb_effect_task_handle`.
+    Fix di 1 riga in `GhostESP-src/main/managers/rgb_manager.c`.
+  - Slide-to-unlock: knob fermo dopo wake (repro: view dal menu touch →
+    sleep → wake); nessuna issue upstream trovata su GitHub. Causa da
+    codice: gate producer dei move-event in `display_manager.c` che ignora
+    l'overlay lockscreen. Fix minima: il gate restituisce `true` se
+    `s_lockscreen_overlay_active`.
+  - Build completata (`scripts/build.sh`), patch rigenerata a 6 file e
+    riverificata su clone pulito di v2.2.2 in `/tmp/ghost_patchtest2`
+    (`PATCH_OK`). Flash del merged aggiornato con `scripts/flash.sh`
+    (`--no-stub`, baud predefinito): `Hash of data verified`.
+  - Retest su hardware: `rainbow` → `off` = `RGB disabled`, LED spento a
+    occhio, nessun panic/reboot; slide dopo view+sleep+wake = knob segue
+    il dito e sblocca. Binari in `firmware/fnk0104b_s3_2.8/` aggiornati
+    alla nuova build (+ `SHA256SUMS` rigenerati, `FLASH.md` aggiornato).
+  - WebUI verificata con telefono: AP `GhostNet` (password default
+    `GhostNet`), `http://192.168.4.1` carica. Batteria ADC GPIO9 verificata
+    a occhio con LiPo collegata (percentuale in UI; `status` CLI non
+    stampa la batteria).
+- Da completare: nulla dell'ambito v0.1 resta senza prova hardware;
+  commit/remoto/fork ufficiale/PR solo su richiesta esplicita.
 
 ## Cosa è stato verificato (e come)
 
@@ -147,13 +193,10 @@ di una build ufficiale nelle release GhostESP.
 
 ## Cosa NON è verificato
 
-- WebUI con client reale associato all'AP `GhostNet` (AP avviato da log, nessuna
-  associazione provata), lettura batteria ADC GPIO9 (test a USB, senza batteria).
-- Stato persistito del mode RGB dopo il reboot durante `rgbmode off`: non
-  confermato (LED da ricontrollare a inizio sessione successiva).
-- "Slide to unlock" dopo spegnimento/riaccensione schermo: **non funziona**
-  (tocchi normali OK) — causa non indagata; verificare se è un bug upstream
-  presente anche su altre schede prima di patchare in locale.
+- Lettura numerica della batteria ADC: verificata solo a occhio in UI con
+  LiPo collegata (percentuale presente); la CLI `status` non stampa la
+  batteria, quindi nessun valore tensione/percentuale è stato catturato a
+  log. WebUI invece verificata con telefono reale (vedi «Cosa è stato fatto»).
 - Landscape 320x240: non provato (ritratto verificato leggibile, non serve in v0.1).
 - Audio (ES8311+F8002E): nessuna opzione GhostESP per il codec ES8311 (presenti
   ES7210, TLV320, AW88298, MAX98357A); escluso dalla v0.1.
@@ -165,14 +208,18 @@ di una build ufficiale nelle release GhostESP.
 
 ## Prossimi passi
 
-1. Controllo LED a inizio sessione: se ancora rainbow, lasciarlo o spegnerlo con
-   `rgbmode off` osservando il seriale; se il reboot con core dump si ripete,
-   decodificarlo con `idf.py coredump-info` prima di qualsiasi altra modifica RGB.
-2. Indagare "slide to unlock" dopo wake: confrontare con altre schede/display
-   portrait upstream; se è specifico FNK0104B (FT6336 drag/state), patch minima
-   nel driver touch o nella gestione wake, con retest.
-3. Test residui: WebUI da client associato a `GhostNet`, batteria ADC con LiPo
-   collegata (percentuale via UI/status), eventuale landscape solo se utile.
+1. Fatto (2026-12-12 sera): LED iniziale spento; panic `rgbmode off`
+   riprodotto e decodificato (handle stale in `rainbow_task`), fix flashata
+   e verificata (rainbow→off senza crash). Nota: `idf.py coredump-info`
+   non trova la dump perché il firmware la autosalva su SD e cancella la
+   partizione flash al boot successivo; la decodifica è stata fatta con
+   `addr2line` sul backtrace stampato a seriale.
+2. Fatto (2026-12-12 sera): slide-to-unlock indagato (nessuna issue
+   upstream trovata; knob fermo dopo wake, soprattutto dopo view dal menu
+   touch + sleep), fix del gate producer applicata, flashata e verificata.
+3. Fatti (2026-12-12 sera): WebUI con telefono su `GhostNet`
+   (password default `GhostNet`, `http://192.168.4.1` OK) e batteria ADC
+   con LiPo (percentuale in UI). Resta solo eventuale landscape, non in v0.1.
 4. Release personale v0.1.0: tag/commit solo su richiesta esplicita (binari beta
    già in `firmware/fnk0104b_s3_2.8/`).
 5. Solo su richiesta esplicita: remoto GitHub del repo personale, poi fork ufficiale

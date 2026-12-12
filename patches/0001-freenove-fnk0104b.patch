@@ -3127,7 +3127,7 @@ index 3639e09..c6d3a48 100644
          bool
          default y if CROWPANEL_ADVANCE_7_LCD || CROWPANEL_ADVANCE_5_LCD || CROWPANEL_ADVANCE_43_LCD
 diff --git a/main/managers/display_manager.c b/main/managers/display_manager.c
-index 876d450..9e78055 100644
+index 876d450..2bbcfef 100644
 --- a/main/managers/display_manager.c
 +++ b/main/managers/display_manager.c
 @@ -909,6 +909,8 @@ static uint8_t tdeck_voltage_to_percent(int mv) {
@@ -3150,3 +3150,26 @@ index 876d450..9e78055 100644
  #elif CONFIG_USE_TDECK
      // T-Deck divides the battery voltage roughly in half with a resistor divider.
      // Scale the measured voltage back up to actual battery voltage.
+@@ -3831,6 +3837,10 @@ static bool touch_move_events_enabled_for_view_name(const char *view_name) {
+ }
+ 
+ static bool touch_move_events_enabled_for_current_view(void) {
++  /* While the lockscreen floats as an overlay, every input belongs to it
++   * (see processEvent), whatever view is underneath: its slide-to-unlock
++   * drag needs move events even if the underlying view is not listed. */
++  if (s_lockscreen_overlay_active) return true;
+   if (!dm.mutex) return false;
+ 
+   bool enabled = false;
+diff --git a/main/managers/rgb_manager.c b/main/managers/rgb_manager.c
+index d893ffb..1ec138a 100644
+--- a/main/managers/rgb_manager.c
++++ b/main/managers/rgb_manager.c
+@@ -1005,6 +1005,7 @@ void rainbow_task(void *pvParameter) {
+   }
+ 
+   ESP_LOGI(TAG, "Rainbow task exiting gracefully");
++  rgb_effect_task_handle = NULL;
+   vTaskDelete(NULL);
+ }
+ 
