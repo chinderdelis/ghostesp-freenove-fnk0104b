@@ -39,10 +39,18 @@ la CLI `status` non stampa la batteria). Binari beta aggiornati in
 locale di chiusura (branch `main`, secondo commit dopo `bfe8dfd`);
 nessun remoto/push ancora (solo su richiesta esplicita in una sessione
 successiva). Resta il file sciolto `i` (cookie Netscape, preesistente
-20:16 del 2026-12-12, escluso dal commit e da non toccare). Prossimi passi
-possibili, tutti solo su richiesta esplicita: release personale v0.1.0
-(tag/commit), creazione del remoto GitHub del repo personale, fork
-ufficiale di GhostESP e PR ai maintainer.
+20:16 del 2026-12-12, escluso dal commit e da non toccare). Aggiornamento
+2026-12-12 (sessione successiva, su ordine esplicito dell'utente): eseguiti
+il Passo 1 (tag locale annotato `v0.1.0` su `39a502a`) e il Passo 2 (repo
+personale pubblico `chinderdelis/ghostesp-freenove-fnk0104b` creato su
+GitHub, con push di `main` e del tag `v0.1.0`; descrizione e topics
+impostati, nessun segreto nei file tracciati). README riscritto secondo le
+regole (inglese, sezione italiana breve in fondo, struttura titolo/descrizione,
+cosa fa, requisiti, installazione passo-passo, uso, problemi noti, licenza,
+crediti con citazione dell'upstream) e allineato allo stato verificato
+(WebUI/slide/NeoPixel OK, batteria solo percentuale in UI). Passo 3 in
+corso: fork ufficiale di GhostESP, branch `port/freenove-fnk0104b` con
+rebase della patch su `Development-deki` e PR ai maintainer.
 
 ## Obiettivo
 
@@ -119,12 +127,15 @@ di una build ufficiale nelle release GhostESP.
   - Build completata con successo (target esp32s3): artefatti in `dist/`
     (bootloader, partitions, app 3,2 MB, merged `Ghost_ESP_IDF_FULL.bin`; layout OTA
     16 MB: app a `0x20000`, `ota_data` a `0x10000`) + `SHA256SUMS`.
-  - `patches/0001-freenove-fnk0104b.patch` (5 file) generata dal working tree e
-    riverificata: si applica pulita su un clone fresco di v2.2.2 e riproduce il
-    profilo identico (`git apply --check` + `diff` in `/tmp/ghost_patchtest`).
+  - `patches/0001-freenove-fnk0104b.patch` (5 file in questa prima versione;
+    poi portata a 6 file con la fix NeoPixel della sessione serale, vedi sotto)
+    generata dal working tree e riverificata: si applica pulita su un clone
+    fresco di v2.2.2 e riproduce il profilo identico (`git apply --check` +
+    `diff` in `/tmp/ghost_patchtest`).
   - Repo personale: `upstream.lock`, `scripts/{bootstrap,apply-patches,build,flash}.sh`,
     `docs/{hardware,pinout,flashing,known-issues,tested-features}.md`, `README.md`,
-    `NOTICE.md`, `LICENSE` (GPL-3.0 upstream); `git init` locale, nessun commit.
+    `NOTICE.md`, `LICENSE` (GPL-3.0 upstream); `git init` locale (in questa
+    prima fase nessun commit; i due commit sono arrivati in serata, vedi sotto).
 - Fatto e verificato (sessione 2026-12-12, hardware):
   - Backup stock locale `backups/fnk0104b_stock_first4MB.bin` (4 MB, SHA-256
     `fd161178...`, ignorato da git) letto prima del flash; chip identificato via
