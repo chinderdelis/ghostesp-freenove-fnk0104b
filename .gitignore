@@ -1,0 +1,8 @@
+GhostESP-src/
+dist/
+backups/
+*.bin
+!firmware/**/*.bin
+*.elf
+*.map
+__pycache__/

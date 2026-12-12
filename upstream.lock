@@ -1,0 +1,7 @@
+repo=GhostESP-Revival/GhostESP
+tag=v2.2.2
+commit=98d92efb8202cb4139e995600e4357ae50bbaab6
+date=2026-10-15
+esp_idf=v6.1
+device=Freenove FNK0104B
+config=configs/sdkconfig.freenove_fnk0104b
