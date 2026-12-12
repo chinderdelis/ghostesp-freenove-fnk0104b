@@ -48,9 +48,24 @@ impostati, nessun segreto nei file tracciati). README riscritto secondo le
 regole (inglese, sezione italiana breve in fondo, struttura titolo/descrizione,
 cosa fa, requisiti, installazione passo-passo, uso, problemi noti, licenza,
 crediti con citazione dell'upstream) e allineato allo stato verificato
-(WebUI/slide/NeoPixel OK, batteria solo percentuale in UI). Passo 3 in
-corso: fork ufficiale di GhostESP, branch `port/freenove-fnk0104b` con
-rebase della patch su `Development-deki` e PR ai maintainer.
+(WebUI/slide/NeoPixel OK, batteria solo percentuale in UI); commit
+`555073f` pubblicato sul repo personale. Release GitHub `v0.1.0` creata
+dal tag esistente con i 5 binari + `SHA256SUMS` allegati come asset
+singoli (verificati via API: nomi/dimensioni coincidenti con i file
+locali): https://github.com/chinderdelis/ghostesp-freenove-fnk0104b/releases/tag/v0.1.0
+— distinto dal tag: prima esistevano solo i binari nell'albero del repo,
+nessun asset in sezione Release. Passo 3 completato: fork ufficiale
+`chinderdelis/GhostESP`, branch `port/freenove-fnk0104b` (2 commit:
+`97390fb13` supporto scheda, `5c30c824b` fix generica `rainbow_task`),
+patch riapplicata su `Development-deki` in un worktree temporaneo in
+`/tmp/opencode/` poi rimosso (`GhostESP-src/` principale inalterato);
+in rebase il fix slide-to-unlock è stato escluso perché già presente
+upstream su `Development-deki` (verificato nel codice), restano solo i
+ritocchi batteria in `display_manager.c`; build ESP-IDF v6.1 contro
+`Development-deki` completata con successo in locale (non riflashatato
+su hardware da questo branch). PR aperta ai maintainer:
+https://github.com/GhostESP-Revival/GhostESP/pull/454 (stato OPEN alla
+creazione; esito/revisioni in attesa dei maintainer).
 
 ## Obiettivo
 
@@ -231,11 +246,21 @@ di una build ufficiale nelle release GhostESP.
 3. Fatti (2026-12-12 sera): WebUI con telefono su `GhostNet`
    (password default `GhostNet`, `http://192.168.4.1` OK) e batteria ADC
    con LiPo (percentuale in UI). Resta solo eventuale landscape, non in v0.1.
-4. Release personale v0.1.0: tag/commit solo su richiesta esplicita (binari beta
-   già in `firmware/fnk0104b_s3_2.8/`).
-5. Solo su richiesta esplicita: remoto GitHub del repo personale, poi fork ufficiale
-   di GhostESP, rebase del diff su `Development-deki`, issue + PR ai maintainer.
-6. Aggiornare questa sezione «Stato attuale» a ogni passo verificato.
+4. Fatto (2026-12-12, sessione successiva, su ordine esplicito): release
+   personale v0.1.0 completata — tag annotato `v0.1.0` su `39a502a`, repo
+   personale pubblico `chinderdelis/ghostesp-freenove-fnk0104b` con push di
+   commit e tag, README riscritto e pubblicato (`555073f`), Release GitHub
+   v0.1.0 con i 5 binari + `SHA256SUMS` allegati come asset singoli.
+5. Fatto (2026-12-12, stessa sessione): fork ufficiale
+   `chinderdelis/GhostESP`, branch `port/freenove-fnk0104b` con rebase del
+   diff su `Development-deki` (fix slide già presente upstream, esclusa;
+   build locale ESP-IDF v6.1 OK, non riflashatato da questo branch) e PR
+   #454 aperta ai maintainer:
+   https://github.com/GhostESP-Revival/GhostESP/pull/454
+6. Da seguire solo se i maintainer rispondono: leggere le revisioni sulla
+   PR #454 e rispondere con commit aggiuntivi sul branch del fork (nessuna
+   nuova azione pubblica senza richiesta esplicita dell'utente).
+7. Aggiornare questa sezione «Stato attuale» a ogni passo verificato.
 
 ## Regole di sicurezza specifiche
 
