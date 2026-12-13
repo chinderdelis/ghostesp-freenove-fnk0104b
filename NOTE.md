@@ -66,8 +66,13 @@ Aggiunto `.gitattributes` con `*.patch linguist-language=C` (la patch è
 prevalentemente codice C; verificato con `git check-attr`). Dopo il push,
 le statistiche linguaggi GitHub mostravano ancora solo `Shell` via API:
 su richiesta dell'utente è stato creato un commit vuoto di trigger
-(`5ebf93f`) per riaccodare l’analisi Linguist in background; esito da
-ricontrollare via API (`/languages`) nelle ore successive. Passo 3 completato: fork ufficiale
+(`5ebf93f`) per riaccodare l’analisi Linguist in background. Esito
+verificato via API (`/languages`): `{"C": 101564, "Shell": 3718}` —
+la patch conta come C (barra ~96% C). Riallineamento PR verificato
+(2026-12-12): la branch `port/freenove-fnk0104b` del fork è già
+allineata a `Development-deki` (`405d76f7b`, confronto API
+`ahead_by=2, behind_by=0`: i 2 commit sono quelli della PR); nessun
+rebase necessario. Passo 3 completato: fork ufficiale
 `chinderdelis/GhostESP`, branch `port/freenove-fnk0104b` (2 commit:
 `97390fb13` supporto scheda, `5c30c824b` fix generica `rainbow_task`),
 patch riapplicata su `Development-deki` in un worktree temporaneo in
