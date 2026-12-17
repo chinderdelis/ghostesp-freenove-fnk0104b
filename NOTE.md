@@ -83,7 +83,17 @@ ritocchi batteria in `display_manager.c`; build ESP-IDF v6.1 contro
 `Development-deki` completata con successo in locale (non riflashatato
 su hardware da questo branch). PR aperta ai maintainer:
 https://github.com/GhostESP-Revival/GhostESP/pull/454 (stato OPEN alla
-creazione; esito/revisioni in attesa dei maintainer).
+creazione; esito/revisioni in attesa dei maintainer). Allineamento
+allo standard di contributo upstream (2026-12-12/17, su ordine
+esplicito): aggiunto 3° commit `c8dab2597` sul branch del fork (riga
+CHANGELOG sotto v2.2.3 con tag `@chinderdelis`, riga matrice
+compatibilità + riga tabella vendor boards in
+`docs/hugo docs/content/latest/getting-started/supported-hardware.md`,
+nome leggibile nel splash per `freenove_fnk0104b`); build ESP-IDF
+v6.1 su `Development-deki` OK (non riflashato su hardware dopo queste
+modifiche a docs/splash); corpo PR riscritto seguendo
+`.github/pull_request_template.md` con verifiche dichiarate; worktree
+temporaneo rimosso, PR `MERGEABLE` con 3 commit.
 
 ## Obiettivo
 
