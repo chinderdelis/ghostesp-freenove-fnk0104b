@@ -94,6 +94,10 @@ v6.1 su `Development-deki` OK (non riflashato su hardware dopo queste
 modifiche a docs/splash); corpo PR riscritto seguendo
 `.github/pull_request_template.md` con verifiche dichiarate; worktree
 temporaneo rimosso, PR `MERGEABLE` con 3 commit.
+**PR #454 accettata:** MERGED in `Development-deki` il 2026-12-19 05:16 UTC
+(merge commit `03e9a524`). Unico commento di un maintainer
+(`jaylikesbunda`): «thank you for your work!»; nessuna review né richiesta
+di modifiche.
 
 ## Obiettivo
 
@@ -288,9 +292,9 @@ di una build ufficiale nelle release GhostESP.
    build locale ESP-IDF v6.1 OK, non riflashatato da questo branch) e PR
    #454 aperta ai maintainer:
    https://github.com/GhostESP-Revival/GhostESP/pull/454
-6. Da seguire solo se i maintainer rispondono: leggere le revisioni sulla
-   PR #454 e rispondere con commit aggiuntivi sul branch del fork (nessuna
-   nuova azione pubblica senza richiesta esplicita dell'utente).
+6. Chiuso (2026-12-19): PR #454 unita, non c'è nulla a cui rispondere.
+   La scheda non risulta ancora in una release (al 2026-12-21 l'ultima
+   elencata è `v2.2.3-pre4`, del 2026-11-16).
 7. Aggiornare questa sezione «Stato attuale» a ogni passo verificato.
 
 ## Regole di sicurezza specifiche
