@@ -120,6 +120,8 @@ GPL-3.0. See `LICENSE` and `NOTICE.md`. The port in `patches/` is a derivative w
 - Freenove — FNK0104B hardware (this port is unofficial support).
 - The author's previous Bruce and Marauder ports for the same board, used as hardware/pinout reference.
 
+FNK0104B port by [Antonino Albanese (chinderdelis)](https://github.com/chinderdelis).
+
 ---
 
 ## Italiano (riassunto)
