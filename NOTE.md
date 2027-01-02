@@ -75,8 +75,8 @@ allineata a `Development-deki` (`405d76f7b`, confronto API
 rebase necessario. Passo 3 completato: fork ufficiale
 `chinderdelis/GhostESP`, branch `port/freenove-fnk0104b` (2 commit:
 `97390fb13` supporto scheda, `5c30c824b` fix generica `rainbow_task`),
-patch riapplicata su `Development-deki` in un worktree temporaneo in
-`/tmp/opencode/` poi rimosso (`GhostESP-src/` principale inalterato);
+patch riapplicata su `Development-deki` in un worktree temporaneo
+poi rimosso (`GhostESP-src/` principale inalterato);
 in rebase il fix slide-to-unlock è stato escluso perché già presente
 upstream su `Development-deki` (verificato nel codice), restano solo i
 ritocchi batteria in `display_manager.c`; build ESP-IDF v6.1 contro
@@ -112,13 +112,13 @@ di una build ufficiale nelle release GhostESP.
 
 ## Ramo e cartella di lavoro
 
-- Repo personale (questo): `/home/anto/progetti/freemoove/ghost`. Sorgente upstream
+- Repo personale (questo): cartella `ghost/`, a cui sono relativi i percorsi. Sorgente upstream
   clonato in `GhostESP-src/` (cartella ignorata da git, rigenerata da
   `scripts/bootstrap.sh`), patch in `patches/`, binari in `firmware/`.
 - Riferimenti locali precedenti (stessa scheda, già verificati su hardware):
-  `/home/anto/progetti/freemoove/dickinson/bruce-freenove-fnk0104b` (Bruce) e
-  `/home/anto/progetti/freemoove/maramau` + fork
-  `/home/anto/progetti/freemoove/ESP32Marauder` (Marauder).
+  `../dickinson/bruce-freenove-fnk0104b` (Bruce) e
+  `../maramau` + fork
+  `../ESP32Marauder` (Marauder).
 - Upstream di riferimento: `GhostESP-Revival/GhostESP`, release stabile **v2.2.2**
   (2026-10-15, commit `98d92efb8202cb4139e995600e4357ae50bbaab6`), build ufficiale
   con ESP-IDF v6.1 (`ESP_IDF_VERSION = "6.1"` in `build.py` del tag).
